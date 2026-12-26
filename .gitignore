@@ -1,2 +1,4 @@
 /build/
 /.vscode/
+/src/private_recipient/
+/src/public/
