@@ -258,10 +258,10 @@ std::vector<bytes> xor_counter(std::vector<bytes> plaintext_blocks, std::vector<
     return result;
 }
 
-cpp_int counter_mode(std::string planetext) { // returns initial key as number
+cpp_int counter_mode(std::string plaintext) { // returns initial key as number
 
     /* message to blocks */
-    std::vector<bytes> planetext_blocks = string_to_blocks(planetext);
+    std::vector<bytes> plaintext_blocks = string_to_blocks(plaintext);
 
     /* key generation */
     if (sodium_init() < 0) {
@@ -275,7 +275,7 @@ cpp_int counter_mode(std::string planetext) { // returns initial key as number
     std::array<unsigned char, 12> nonce{}; // generate nonce
     randombytes_buf(nonce.data(), nonce.size());
     
-    std::int32_t blocks = planetext_blocks.size(); // create encrypt vector (encrypted counter)
+    std::int32_t blocks = plaintext_blocks.size(); // create encrypt vector (encrypted counter)
     std::vector<state> encrypt = counter_encrypt(blocks, initial_key, nonce); 
 
     std::vector<bytes> encrypt_1d; // create a 1d version of encrypt vector
@@ -284,8 +284,8 @@ cpp_int counter_mode(std::string planetext) { // returns initial key as number
         encrypt_1d.emplace_back(block.begin(), block.end());
     }
 
-    // planetext XOR encrypted counter to produce cipher
-    std::vector<bytes> cipher_blocks = xor_counter(planetext_blocks, encrypt_1d);
+    // plaintext XOR encrypted counter to produce cipher
+    std::vector<bytes> cipher_blocks = xor_counter(plaintext_blocks, encrypt_1d);
     
     bytes cipher_bytes = combine_vector(cipher_blocks); // reprecent cipher in base 64
     std::string ciphertext = to_base64(cipher_bytes);

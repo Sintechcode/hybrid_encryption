@@ -28,7 +28,7 @@ cpp_int as_number(const state& bytes);
 
 state as_array(cpp_int value);
 
-std::vector<bytes> string_to_blocks(std::string planetext);
+std::vector<bytes> string_to_blocks(std::string plaintext);
 
 std::string blocks_to_string(std::vector<bytes> plainetext_blocks);
 

@@ -6,7 +6,7 @@
 
 using boost::multiprecision::cpp_int;
 
-cpp_int counter_mode(std::string planetext);
+cpp_int counter_mode(std::string plaintext);
 
 std::string decrypt_message(cpp_int key_int);
 

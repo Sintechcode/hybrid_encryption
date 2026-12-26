@@ -90,11 +90,11 @@ state as_array(cpp_int value) {
     return bytes;
 }
 
-std::vector<bytes> string_to_blocks(std::string planetext) {
+std::vector<bytes> string_to_blocks(std::string plaintext) {
     std::vector<std::string> string_blocks;
 
-    for (std::size_t i = 0; i < planetext.size(); i += 16) {
-        string_blocks.push_back(planetext.substr(i, 16));
+    for (std::size_t i = 0; i < plaintext.size(); i += 16) {
+        string_blocks.push_back(plaintext.substr(i, 16));
     }
 
     std::vector<bytes> state_blocks;
