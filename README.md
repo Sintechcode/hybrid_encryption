@@ -47,9 +47,8 @@ Both the sender and recipient need to have the program installed and the build c
             - Download and run the MSYS2 installer from https://www.msys2.org.  
             - Install the required packages from the MSYS2 UCRT64 terminal:  
             ```bash
-            pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-make
+            pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
             ```
-            - This setup uses `mingw32-make` as the build tool.
             - Running outside the MSYS2 UCRT64 terminal requires you to add the MSYS2 `bin` folder to PATH.
 - Compile the build.
     - In your terminal of choice, run:
