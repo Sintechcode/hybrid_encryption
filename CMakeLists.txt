@@ -23,7 +23,6 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(Sodium)
 
 # include boost multiprecition (large int type, primality test)
-###
 FetchContent_Declare(
     boost_config
     GIT_REPOSITORY https://github.com/boostorg/config.git
@@ -50,7 +49,6 @@ target_include_directories(boost_multiprecision_standalone SYSTEM INTERFACE
 target_compile_definitions(boost_multiprecision_standalone INTERFACE
     BOOST_MP_STANDALONE
 )
-###
 
 add_library(CryptographyHelpers 
     src/aes.cpp 

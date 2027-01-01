@@ -12,9 +12,9 @@ using boost::multiprecision::cpp_int;
 using bytes = std::vector<unsigned char>;
 using state = std::array<unsigned char, 16>;
 
-std::string private_key_json = "src/private_recipient/private_key.json";
-std::string public_key_json = "src/public/public_key.json";
-std::string encrypted_message_json = "src/public/encrypted_message.json";
+std::string private_key_json = "private_recipient/private_key.json";
+std::string public_key_json = "public/public_key.json";
+std::string encrypted_message_json = "public/encrypted_message.json";
 
 bytes combine_vector(std::vector<bytes> vector) {
     bytes result;
