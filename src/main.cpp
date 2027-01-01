@@ -65,7 +65,7 @@ int main() {
 
         std::cout << "_____Plain_text_____\n"
                   << plaintext << "\n"
-                  << "____________________";
+                  << "____________________\n";
         
         clear_files(); // doesnt allow RAS keys to be reused
     }

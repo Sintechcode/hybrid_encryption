@@ -13,14 +13,6 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(json)
 
-# include boost multiprecition (large int type, primality test)
-FetchContent_Declare(
-    boost_headers # actualy works, but is much bigger than the standalone multiprecition header
-    URL https://github.com/boostorg/boost/releases/download/boost-1.84.0/boost-1.84.0.tar.xz
-    SOURCE_SUBDIR cmake-not-used
-    )
-FetchContent_MakeAvailable(boost_headers)
-
 # include libsodium (random byte generation)
 set(SODIUM_DISABLE_TESTS ON)
 FetchContent_Declare(
@@ -30,19 +22,47 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(Sodium)
 
+# include boost multiprecition (large int type, primality test)
+###
+FetchContent_Declare(
+    boost_config
+    GIT_REPOSITORY https://github.com/boostorg/config.git
+    GIT_TAG boost-1.84.0
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(boost_config)
+
+FetchContent_Declare(
+    multiprecision
+    GIT_REPOSITORY https://github.com/boostorg/multiprecision.git
+    GIT_TAG boost-1.84.0
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(multiprecision)
+
+add_library(boost_multiprecision_standalone INTERFACE)
+
+target_include_directories(boost_multiprecision_standalone SYSTEM INTERFACE
+    "${multiprecision_SOURCE_DIR}/include"
+    "${boost_config_SOURCE_DIR}/include"
+)
+
+target_compile_definitions(boost_multiprecision_standalone INTERFACE
+    BOOST_MP_STANDALONE
+)
+###
+
 add_library(CryptographyHelpers 
     src/aes.cpp 
     src/rsa.cpp
     src/formating.cpp
 )
 
-target_include_directories(CryptographyHelpers SYSTEM PRIVATE
-    "${boost_headers_SOURCE_DIR}"
-)
-
-target_link_libraries(CryptographyHelpers PRIVATE
-    nlohmann_json::nlohmann_json
-    sodium
+target_link_libraries(CryptographyHelpers
+    PRIVATE
+        nlohmann_json::nlohmann_json
+        sodium
+    PUBLIC boost_multiprecision_standalone
 )
 
 add_executable(HybridEncryption
