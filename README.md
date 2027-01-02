@@ -23,8 +23,14 @@ Both the sender and recipient need to have the program installed and the build c
 
 # Installation
     
-<!-- ## Precompiled binaries-->
-
+## Precompiled binaries
+The project provides ready-to-run executables for some operating systems.  
+Check out https://github.com/Sintechcode/hybrid_encryption/releases to see if any match your OS and workflow.  
+Download and extract the archive that matches your setup.  
+See the attached README.txt file for instructions on running the executable.  
+If none of the precompiled binaries works with your operating system or architecture,  
+you will have to compile the build manually from the source code.  
+	
 ## Build from source code
     
 ### Requirements
@@ -134,6 +140,6 @@ The external functions used to perform these tasks are declared in header files 
 The build is managed by CMake and specified in `CMakeLists.txt`.  
 The encryption and decryption of the plaintext and the symmetric key are implemented in `aes.cpp` and `rsa.cpp`, respectively.  
 The keys and ciphertext are written to and read from JSON files (`private_key.json`, `public_key.json`, and `encrypted_message.json`).  
-When a task writes to these files, the new contents of the files under `src/public` should be shared with the other party.  
+When a task writes to these files, the new contents of the files under `public/` should be shared with the other party.  
 They would then need to update the contents of their corresponding file. The contents should never be modified directly.  
 For message encryption in general, the encrypted message and public key will be shared, but the private key should never be shared.
